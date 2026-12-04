@@ -19,6 +19,7 @@ if os.path.isdir('assets/fonts'):
 
 binaries = []
 hiddenimports = [
+    'MyQtApp.app.updater',
     'sqlalchemy.dialects.sqlite',
     'cv2',
     'numpy',
@@ -37,6 +38,9 @@ for dll in vc_dlls:
     dll_path = os.path.join(sys32, dll)
     if os.path.exists(dll_path):
         binaries.append((dll_path, '.'))
+
+if os.path.isfile('version.json'):
+    datas.append(('version.json', '.'))
 
 a = Analysis(
     ['main.py'],

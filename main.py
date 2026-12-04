@@ -372,6 +372,8 @@ def main():
     init_global_toast(window)
     window.show()
     QTimer.singleShot(0, window.center_on_screen)
+    from MyQtApp.app.updater import schedule_update_check
+    schedule_update_check(window)
     sys.exit(app.exec())
 
 

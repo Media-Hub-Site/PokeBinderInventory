@@ -3,7 +3,28 @@ import os
 import json
 import shutil
 
-APP_VERSION = "2.4.1"
+def _load_app_version(default: str = "2.4.1") -> str:
+    candidates = []
+    if getattr(sys, "frozen", False):
+        candidates.append(os.path.dirname(os.path.abspath(sys.executable)))
+        meipass = getattr(sys, "_MEIPASS", "")
+        if meipass:
+            candidates.append(meipass)
+    candidates.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for base in candidates:
+        vf = os.path.join(base, "version.json")
+        if os.path.isfile(vf):
+            try:
+                with open(vf, "r", encoding="utf-8") as fh:
+                    v = str(json.load(fh).get("version", "")).strip().lstrip("vV")
+                if v:
+                    return v
+            except Exception:
+                pass
+    return default
+
+
+APP_VERSION = _load_app_version("2.4.1")
 
 # Rutas absolutas del proyecto
 if getattr(sys, 'frozen', False):
